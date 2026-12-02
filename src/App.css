@@ -294,8 +294,9 @@
 
 .navbar .cart-wrapper img,
 .navbar .cart-wrapper span {
-  margin-right: 30px;
+  margin-right: 0px;
 }
+
 
 /* =========================
    HERO SECTION

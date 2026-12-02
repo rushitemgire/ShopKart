@@ -1,34 +1,116 @@
-import React from 'react'
-import { Route, Routes } from 'react-router-dom'
-import Home from './pages/Home'
-import Products from './pages/Products'
-import Register from './pages/Register'
-import Login from './pages/Login'
-import Cart from './pages/Cart'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import './App.css'
+import React, { useEffect, useReducer, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+import Cart from "./pages/Cart";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import "./App.css";
 
 function App() {
-  return (
-  <div className='App'>
-      <Navbar />
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/products' element={<Products />} /> 
-        <Route path='/register' element={<Register />} />
-        <Route path='/login' element={<Login />} />
-        <Route path='/cart' element={<Cart />} />
-      </Routes>
+  const [userName, setUserName] = useState("");
+  const [cart, dispatch] = useReducer(cartReducer, []);
 
+  function cartReducer(state, action) {
+    switch (action.type) {
+      case "ADD_ITEM": {
+        const existingItem = state.find(
+          (item) => item.id === action.payload.id,
+        );
+
+        if (existingItem) {
+          return state.map((item) =>
+            item.id === action.payload.id
+              ? {
+                  ...item,
+                  quantity: item.quantity + 1,
+                }
+              : item,
+          );
+        }
+        return [
+          ...state,
+          {
+            ...action.payload,
+            quantity: 1,
+          },
+        ];
+      }
+      case "INCREASE_QUANTITY":
+        return state.map((item) =>
+          item.id === action.payload
+            ? {
+                ...item,
+                quantity: item.quantity + 1,
+              }
+            : item,
+        );
+      case "DECREASE_QUANTITY":
+        return state
+          .map((item) =>
+            item.id === action.payload
+              ? {
+                  ...item,
+                  quantity: item.quantity - 1,
+                }
+              : item,
+          )
+          .filter((item) => item.quantity > 0);
+      case "REMOVE_ITEM":
+        return state.filter((item) => item.id !== action.payload);
+      case "CLEAR_CART":
+        return [];
+      case "LOAD_CART":
+        return action.payload;
+      default:
+        return state;
+    }
+  }
+
+  const [cartLoaded, setCartLoaded] =  useState(false);
+
+  useEffect(() => {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+      dispatch({ type: "LOAD_CART", payload: JSON.parse(savedCart)
+      });
+        }
+    setCartLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!cartLoaded) {
+      return;
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart, cartLoaded]);
+
+
+  return (
+    <div className="App">
+      <Navbar userName={userName} cart={cart} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Products dispatch={dispatch} />} />
+        <Route path="/login" element={<Login setUserName={setUserName} />} />
+        <Route
+          path="/register"
+          element={<Register setUserName={setUserName} />}
+        />
+        <Route
+          path="/cart"
+          element={<Cart cart={cart} dispatch={dispatch} />}
+        />
+      </Routes>
 
       <Footer />
     </div>
-  )
+  );
 }
 
-export default App
-
+export default App;
 
 // index.html -> main.jsx -> App.jsx
 // BrowserRouter -> Routes -> Route

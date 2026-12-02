@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Products.css";
 
-function Products() {
+function Products({ dispatch }) {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [maxPrice, setMaxPrice] = useState(20000);
   const [selectedRating, setSelectedRating] = useState(0);
@@ -615,7 +615,13 @@ function Products() {
                         ₹{product.price}
                         <del>₹{product.originalPrice}</del>
                       </div>
-                      <button className="add-cart-button">
+                      <button
+                        className="add-cart-button"
+                        onClick={() => {
+                          dispatch({ type: "ADD_ITEM", payload: product });
+                        }}
+                      >
+                        {" "}
                         🛒 Add to Cart
                       </button>
                     </div>
