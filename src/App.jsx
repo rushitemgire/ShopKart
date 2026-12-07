@@ -8,6 +8,8 @@ import Cart from "./pages/Cart";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./App.css";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function App() {
   const [userName, setUserName] = useState("");
@@ -103,6 +105,8 @@ function App() {
           path="/cart"
           element={<Cart cart={cart} dispatch={dispatch} />}
         />
+        <Route path="/about" element={<About />}/>
+        <Route path="/contact" element={<Contact />}/>
       </Routes>
 
       <Footer />
