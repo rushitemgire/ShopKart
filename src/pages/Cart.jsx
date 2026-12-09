@@ -11,10 +11,9 @@ function Cart({ cart, dispatch }) {
 
   const subtotal = cart.reduce(
     (total, item) =>
-      total + Number(item.price.replace(/,/g, "")) * item.quantity,
+      total + Number(String(item.price).replace(/,/g, "")) * item.quantity,
     0,
   );
-
   let discountPercentage = 0;
 
   if (subtotal >= 5000) {
@@ -122,10 +121,9 @@ function Cart({ cart, dispatch }) {
                       <td>
                         <strong className="item-total">
                           ₹
-                          {Number(item.price.replace(/,/g, "")) * item.quantity}
+                          {Number(String(item.price).replace(/,/g, "")) * item.quantity}
                           {console.log(
-                            Number(item.price.replace(/,/g, "")) *
-                              item.quantity,
+                            Number(String(item.price).replace(/,/g, "")) * item.quantity
                           )}
                         </strong>
                       </td>

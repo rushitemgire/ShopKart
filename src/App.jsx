@@ -10,6 +10,9 @@ import Footer from "./components/Footer";
 import "./App.css";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import ProductDetails from "./pages/ProductDetails";
+import NotFound from "./pages/NotFound";
+// import Param from "./pages/Practice/Param";
 
 function App() {
   const [userName, setUserName] = useState("");
@@ -71,14 +74,13 @@ function App() {
     }
   }
 
-  const [cartLoaded, setCartLoaded] =  useState(false);
+  const [cartLoaded, setCartLoaded] = useState(false);
 
   useEffect(() => {
     const savedCart = localStorage.getItem("cart");
     if (savedCart) {
-      dispatch({ type: "LOAD_CART", payload: JSON.parse(savedCart)
-      });
-        }
+      dispatch({ type: "LOAD_CART", payload: JSON.parse(savedCart) });
+    }
     setCartLoaded(true);
   }, []);
 
@@ -88,7 +90,6 @@ function App() {
     }
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart, cartLoaded]);
-
 
   return (
     <div className="App">
@@ -105,8 +106,15 @@ function App() {
           path="/cart"
           element={<Cart cart={cart} dispatch={dispatch} />}
         />
-        <Route path="/about" element={<About />}/>
-        <Route path="/contact" element={<Contact />}/>
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route
+          path="/products/:id"
+          element={<ProductDetails dispatch={dispatch} />}
+        />
+        <Route path="*" element={<NotFound />} />
+
+        {/* <Route path="/param/:id/:name" element={<Param />} /> */}
       </Routes>
 
       <Footer />
